@@ -472,7 +472,8 @@ int transport_fetch_object_info(struct transport *transport,
 				struct fetch_object_info_results *results)
 {
 	if (!transport->vtable->fetch_object_info)
-		die(_("remote does not support object-info"));
+		die(_("remote %s does not support object-info"),
+		    transport_anonymize_url(transport->url));
 	return transport->vtable->fetch_object_info(transport, oids, results);
 }
 
